@@ -2,6 +2,13 @@
 
 **Bài nhóm · 120 phút · mỗi nhóm nộp đúng một repo chung.** Nhóm trưởng fork repo đề bài và nộp link fork của nhóm. Thành viên không tạo repo nộp riêng. Tệp [TEAM.md](TEAM.md) ở thư mục gốc là bắt buộc và phải có đầy đủ danh sách thành viên.
 
+## Hồ sơ bài nộp của nhóm 4CE
+
+- **Danh sách thành viên & đóng góp cá nhân (bắt buộc):** [TEAM.md](TEAM.md)
+- **Dashboard Hành Động v2:** [report/dashboard-v2.md](report/dashboard-v2.md)
+- **Memo quyết định:** [report/decision-memo.md](report/decision-memo.md)
+- **Phân công công việc nhóm:** [chiaviec.md](chiaviec.md)
+
 ## Bài tập
 
 Có công cụ AI không có nghĩa là cách làm việc đã thay đổi. Chọn **một công cụ AI, một nhóm người dùng, 2–4 workflow và một triệu chứng quan sát được** trong một tình huống thật. Quét năm vùng để chọn 1–2 nguyên nhân gốc, thiết kế workflow mới và đặt thước đo để quyết định **Tiếp tục, Sửa hoặc Dừng**.

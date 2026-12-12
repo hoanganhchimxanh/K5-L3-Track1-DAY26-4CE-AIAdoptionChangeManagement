@@ -38,6 +38,6 @@ Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Gh
 
 ### NguyenNgocQuang-2A202603773
 
-- **Công việc đã làm:** *(Cập nhật sau khi hoàn thành phần việc)*
-- **Minh chứng:** *(Tệp, mục trong `report/dashboard-v2.md`, `report/decision-memo.md` hoặc commit)*
-- **Điều đã học:** *(Cập nhật sau khi hoàn thành)*
+- **Công việc đã làm:** Hoàn thiện **Phần 5 — Luật quyết định Tiếp tục / Sửa / Dừng** (`D3`) trong `report/dashboard-v2.md` (5 nhánh từ Dừng tức thì, Dừng cục bộ, Sửa/Đo lại, Tiếp tục trong Pilot đến Mở rộng sau Pilot kèm quy tắc ưu tiên 3 tầng khi chỉ số trái chiều); viết **`report/decision-memo.md`** (`M1`, `M2`) đủ 5 ý khớp hoàn toàn với Dashboard v2 và ghi chú sử dụng AI theo `RULES.md`; thực hiện phản biện chéo lần mạch `A1`/`A2` → `M1`–`M9` → Luật quyết định → Memo theo 4 câu hỏi trong `docs/06-memo-va-nop-bai.md` và checklist `RUBRIC.md`; gắn liên kết 2 báo cáo vào `README.md` và rà soát toàn bộ hồ sơ nộp bài (`TEAM.md`, ẩn danh dữ liệu, trạng thái `Chưa đo`).
+- **Minh chứng:** Phần 5 trong [report/dashboard-v2.md](report/dashboard-v2.md), [report/decision-memo.md](report/decision-memo.md), [README.md](README.md) và [TEAM.md](TEAM.md) (tiêu chí `D3`, `M1`, `M2` + QA nộp bài).
+- **Điều đã học:** Luật quyết định chỉ thực sự dùng được khi sắp xếp đúng thứ tự ưu tiên **Rủi ro/Tuân thủ > Chất lượng/Kiểm soát > Tốc độ/Công sức** để tránh cái bẫy "lọc nhanh hơn nhưng bỏ qua kiểm soát hoặc sai trích dẫn". Khi toàn bộ chỉ số `M1`–`M9` còn ở trạng thái `Chưa đo`, việc giữ kỷ luật nêu rõ **đề xuất có điều kiện**, cỡ mẫu tối thiểu và đường lui an toàn về AS-IS giúp người quyết định hành động được ngay mà không phóng đại kết quả Pilot.
