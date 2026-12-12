@@ -20,9 +20,9 @@ Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Gh
 
 ### NguyenHoangAnh-2A202603385
 
-- **Công việc đã làm:** *(Cập nhật sau khi hoàn thành phần việc)*
-- **Minh chứng:** *(Tệp, mục trong `report/dashboard-v2.md` hoặc commit)*
-- **Điều đã học:** *(Cập nhật sau khi hoàn thành)*
+- **Công việc đã làm:** Điều phối phân công 4 thành viên theo trình tự nối tiếp (`chiaviec.md`), khóa phạm vi bài toán Trợ lý AI sàng lọc CV kỹ thuật cho 5 SME phần mềm (1 công cụ, 1 nhóm người dùng chính HR Recruiter, 3 workflow `W1`–`W3`), mô tả triệu chứng quan sát được kèm đơn vị quan sát (`1 CV–JD`) và quy tắc loại trừ, quét đủ 5 vùng chẩn đoán, và chốt 2 nguyên nhân gốc (`A1`, `A2`) kèm bằng chứng từ hồ sơ chuẩn bị Pilot Day 25 và kế hoạch đo baseline 200 CV.
+- **Minh chứng:** [chiaviec.md](chiaviec.md), Phần 1 và Phần 2 trong [report/dashboard-v2.md](report/dashboard-v2.md) (tiêu chí `P1`, `P2`, `C1`, `C2`).
+- **Điều đã học:** Cách tách bạch triệu chứng quan sát được khỏi giả thuyết nguyên nhân, giữ kỷ luật không điền số giả khi chưa có dữ liệu đo pilot (`Chưa đo` + kế hoạch đo cụ thể), và xác định đúng đơn vị quan sát/quy tắc loại trừ để các bước thiết kế workflow và đo lường phía sau bám trên cùng một mẫu số.
 
 ### NguyenThiHongHanh-2A202603537
 
