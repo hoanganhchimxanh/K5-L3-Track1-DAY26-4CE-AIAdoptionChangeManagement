@@ -26,9 +26,9 @@ Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Gh
 
 ### NguyenThiHongHanh-2A202603537
 
-- **Công việc đã làm:** *(Cập nhật sau khi hoàn thành phần việc)*
-- **Minh chứng:** *(Tệp, mục trong `report/dashboard-v2.md` hoặc commit)*
-- **Điều đã học:** *(Cập nhật sau khi hoàn thành)*
+- **Công việc đã làm:** Dựa trên `W1`–`W3` và hai nguyên nhân gốc `A1`, `A2` do Người 1 bàn giao, chọn 2 framework: **Chuỗi kiểm soát tin cậy** và **Mollick**. Nêu lý do không dùng ADKAR và Readiness Check, và chỉ ra 4 thay đổi thiết kế mà framework tạo ra. Lập bảng **Khối A** nối `A1`, `A2` với can thiệp chính, can thiệp hỗ trợ, owner và điều kiện hoàn thành, để sẵn cột `M#` cho Người 3. Vẽ **AS-IS/TO-BE** cho cả 3 workflow trên cùng đơn vị `1 CV–JD`, đánh dấu bước mới/đổi và ranh giới Người làm / AI hỗ trợ / Người duyệt, kiểm tra luồng bằng 3 ca thử. Thiết kế **kiểm soát ở 3 thời điểm**, **3 quy tắc bàn giao** (`B1`–`B3`, ca sát ngưỡng ±5 điểm chuyển Tech Lead, hạn 2 ngày làm việc) và **6 đường lui** (`L1`–`L6`) quay về quy trình thủ công khi AI sai, thiếu dữ liệu hoặc lỗi.
+- **Minh chứng:** Mục 3 trong [report/dashboard-v2.md](report/dashboard-v2.md) (tiêu chí `C3`, `T1`, `T2`).
+- **Điều đã học:** Framework chỉ có giá trị khi nó làm thay đổi thiết kế, không phải để kể tên. Mollick giúp mình thấy bước chấm điểm "được giao cho AI" trên giấy nhưng thực tế HR vẫn làm lại từ đầu. Khi giao việc cho AI phải tách rõ tạo nháp với phê duyệt, và mỗi kiểm soát phải có người chịu trách nhiệm, dấu hiệu theo dõi và đường lui về cách làm thủ công.
 
 ### NguyenMinhQuan-2A202603794
 

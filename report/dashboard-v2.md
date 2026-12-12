@@ -1,7 +1,7 @@
 # Dashboard Hành Động v2 — Trợ lý AI sàng lọc CV kỹ thuật cho SME phần mềm
 
 > **Dự án:** Trợ lý AI sàng lọc CV kỹ thuật cho SME phần mềm (Nhóm **4CE** · Giai đoạn chuẩn bị & khởi chạy Pilot 90 ngày trên 5 SME, Mức 0 → Mức 1).  
-> **Trạng thái hoàn thiện:** Đã hoàn thành **Phần 1 (Khóa phạm vi & Triệu chứng)** và **Phần 2 (Quét 5 vùng & Nguyên nhân gốc `A1`, `A2`)** *(Nguyễn Hoàng Anh — `2A202603385`)*. Các phần tiếp theo chờ thành viên 2, 3, 4 hoàn thiện theo [chiaviec.md](../chiaviec.md).
+> **Trạng thái hoàn thiện:** Đã hoàn thành **Phần 1 (Khóa phạm vi & Triệu chứng)** và **Phần 2 (Quét 5 vùng & Nguyên nhân gốc `A1`, `A2`)** *(Nguyễn Hoàng Anh — `2A202603385`)*; **Phần 3 (Framework, Khối A, AS-IS/TO-BE, Kiểm soát & Bàn giao)** *(Nguyễn Thị Hồng Hạnh — `2A202603537`)*. Phần 4, 5 chờ thành viên 3, 4 hoàn thiện theo [chiaviec.md](../chiaviec.md).
 
 ---
 
@@ -69,10 +69,143 @@
 
 > *Phần này do **Nguyễn Thị Hồng Hạnh (`2A202603537`)** thực hiện tiếp dựa trên `W1`–`W3` và `A1`, `A2` ở trên.*
 
-- **3.1. Framework đã chọn & lý do (`C3`):** *(Đang chờ hoàn thiện)*
-- **3.2. Khối A — Bảng Chẩn đoán và Can thiệp:** *(Đang chờ hoàn thiện; cột `Chỉ số liên kết (M#)` sẽ do Người 3 điền)*
-- **3.3. Workflow AS-IS và TO-BE (`T1`):** *(Đang chờ hoàn thiện)*
-- **3.4. Kiểm soát 3 thời điểm & Quy tắc bàn giao / Đường lui (`T2`):** *(Đang chờ hoàn thiện)*
+### 3.1. Framework đã chọn và lý do (`C3`)
+
+**Công cụ đã chọn:** **Chuỗi kiểm soát tin cậy** (công cụ chính, dùng cho `A2` và hỗ trợ `A1`) và **Mollick** (dùng cho `A1`).
+
+| Công cụ | Vì sao chọn | Nguyên nhân xử lý |
+|---|---|---|
+| **Chuỗi kiểm soát tin cậy** | Bằng chứng của `A2` cho thấy lỗi **không được chặn** và **không được chuyển đúng người**: chưa có điểm chặn PII trước khi AI xử lý, chưa có quy tắc ca nào chuyển Tech Lead, chưa có đường lui khi AI sai. Đây đúng là câu hỏi mà công cụ này trả lời: lớp kiểm soát nào đang thiếu, ai chịu trách nhiệm, đo bằng gì. | `A2` (chính), `A1` (lớp "khi có đầu ra AI") |
+| **Mollick** | Triệu chứng là HR vẫn đọc lại toàn bộ CV gốc dù AI đã chấm. Nghĩa là trên thực tế, bước chấm điểm vẫn do người làm lại từ đầu, chưa được giao cho AI. Mollick giúp chốt rõ bước nào AI tạo nháp, bước nào người kiểm và bước nào chỉ người được quyết. | `A1` |
+
+**Không chọn:**
+
+- **ADKAR:** vùng Con người đang ở mức `Chưa đủ dữ liệu`. Chấm ADKAR lúc này sẽ là chấm không có căn cứ. Giả thuyết "HR chưa biết cách dùng" vẫn được giữ làm giả thuyết thay thế của `A2` và sẽ kiểm lại sau buổi hướng dẫn ở Tuần 4.
+- **Readiness Check:** quyết định chạy Pilot Mức 0 trên 5 SME đã được chốt ở Day 25. Các thiếu hụt nền (bộ đề 200 CV, khung năng lực chưa ký) được đưa vào điều kiện của lộ trình 0–30 ngày thay vì phân tích lại.
+
+#### 3.1.1. Kết quả áp dụng Chuỗi kiểm soát tin cậy
+
+| Thời điểm | Lỗi có thể xảy ra | Hiện có (AS-IS) | Lớp đang thiếu | Thay đổi thiết kế được đưa vào |
+|---|---|---|---|---|
+| **Trước khi AI xử lý** (`W1`) | Lộ PII; CV scan/lỗi định dạng vẫn được chấm; JD chưa khớp khung năng lực đã ký | Có bước ẩn danh tự động, nhưng không có kiểm tra trước khi chấm | Cổng chặn đầu vào và người chịu trách nhiệm | CV không qua kiểm tra PII hoặc không trích xuất được văn bản thì **bị chặn, không được chấm**, và chuyển vào nhóm ngoại lệ cho HR xử lý thủ công. Chỉ chấm theo khung năng lực đã được HR và Tech Lead ký. |
+| **Khi có đầu ra AI** (`W1` → `W2`) | Điểm nghe hợp lý nhưng không có trích dẫn trong CV; ca sát ngưỡng đạt/loại | HR tự quyết đọc lại hay không, không có quy tắc | Điều kiện chất lượng tối thiểu và quy tắc phân luồng | **Tiêu chí không có trích dẫn từ CV thì không được tính điểm** và được đánh dấu để HR xem. Ca sát ngưỡng hoặc khó đánh giá kỹ thuật **bắt buộc chuyển `W3`**. |
+| **Sau khi dùng đầu ra** (`W2`, `W3`) | HR sửa điểm lệch nhiều nhưng không ai ghi nhận; Tech Lead trả lời chậm; lỗi lặp lại | Không có kênh báo lỗi, không có hạn phản hồi | Ghi nhận lỗi, người đóng lỗi, cơ chế tạm dừng | Ghi lại mọi ca HR sửa điểm lớn và mọi ca chuyển cấp. Đặt hạn phản hồi cho Tech Lead. Có **cơ chế tạm dừng tức thì** khi xảy ra rò PII, theo yêu cầu của Legal/DPO. |
+
+Chi tiết owner, hạn và dấu hiệu theo dõi của từng lớp nằm ở mục 3.4.
+
+#### 3.1.2. Kết quả áp dụng Mollick
+
+| Bước | AS-IS (thực tế) | TO-BE | Ranh giới trách nhiệm |
+|---|---|---|---|
+| Ẩn danh PII (`W1`) | Automated, không có kiểm tra | **Automated có điều kiện**: chỉ đi tiếp khi qua kiểm tra PII; lỗi thì chặn | IT/ATS giữ cấu hình; Legal/DPO giữ quyền tạm dừng |
+| Chấm điểm và trích dẫn (`W1`) | Danh nghĩa là Delegated, **thực tế là Just Me** (HR đọc lại toàn bộ CV) | **Delegated**: AI tạo nháp điểm kèm trích dẫn, HR chỉ kiểm tra trích dẫn theo từng tiêu chí | AI tạo nháp; HR chịu trách nhiệm điểm cuối |
+| 5 câu hỏi gợi ý (`W1`) | Delegated | Giữ Delegated | HR duyệt trước khi dùng |
+| Quyết định Mời phỏng vấn / Loại (`W2`) | Just Me | **Giữ Just Me**: AI không tự loại ứng viên ở Mức 0 | Chỉ HR Recruiter quyết định |
+| Thẩm định ca biên (`W3`) | Just Me (Tech Lead), không có hạn | Giữ Just Me, thêm điều kiện chuyển và hạn phản hồi | Tech Lead quyết định về kỹ thuật; HR cập nhật kết quả cuối |
+
+**Ranh giới quan trọng nhất:** AI chỉ tạo **nháp điểm có trích dẫn**. Quyết định loại hoặc mời ứng viên luôn thuộc về người, vì đây là quyết định tác động lớn trong nhóm rủi ro cao theo Luật AI Điều 9 và 11.
+
+#### 3.1.3. Framework đã làm thay đổi thiết kế thế nào
+
+1. **Đổi cách HR rà soát (từ Mollick, xử lý `A1`):** HR không đọc lại cả CV mà chỉ kiểm tra trích dẫn của từng tiêu chí. Thay đổi này sẽ hiện ở bước `W2` trong bảng TO-BE (mục 3.3).
+2. **Thêm điều kiện "không trích dẫn thì không tính điểm" (từ Chuỗi kiểm soát tin cậy, xử lý `A1`):** đây là cách tạo lòng tin cho cả HR và Tech Lead.
+3. **Thêm cổng chặn đầu vào và luật phân luồng ca biên sang `W3` (từ Chuỗi kiểm soát tin cậy, xử lý `A2`):** sẽ được chi tiết hóa ở mục 3.4.
+4. **Không mở chế độ tự động loại ứng viên (từ Mollick):** giữ nguyên trong phạm vi Mức 0.
+
+### 3.2. Khối A: Chẩn đoán và Can thiệp
+
+| Trường | `A1` | `A2` |
+|---|---|---|
+| **Triệu chứng liên quan** | HR Recruiter mở lại CV gốc để đọc từ đầu hoặc sửa điểm thủ công nhiều lần trước khi duyệt/loại, dù đã có điểm AI | HR kiểm tra sâu 100% hồ sơ như nhau; ca biên chuyển Tech Lead bị chờ không rõ hạn, Tech Lead yêu cầu xem lại hồ sơ gốc |
+| **Vùng** | Tin cậy và Workflow | Tin cậy và Workflow |
+| **Workflow** | `W1` (bước 3: AI chấm điểm), `W2` (bước 2: HR đối chiếu) | `W1` (bước 2: ẩn danh PII), `W2` (bước 3: chọn trạng thái), `W3` (toàn luồng) |
+| **Bằng chứng** *(chi tiết ở mục 2.2)* | Phân tích stakeholder Day 25: Tech Lead lo AI "thiếu bằng chứng trích dẫn"; HR lo "mất thêm thời gian rà soát lại từ đầu". Phương án kỹ thuật Mức 0: luồng tách rời ATS. Dữ liệu định lượng: `Chưa đo` | Yêu cầu của Legal/DPO (PII ≥ 99%, test 100 cặp CV chống thiên vị, cơ chế tạm dừng tức thì). Chưa có quy định bàn giao từng ca giữa HR và Tech Lead. Dữ liệu định lượng: `Chưa đo` |
+| **Nguyên nhân gốc** | Điểm AI chưa có trích dẫn kỹ thuật theo chuẩn mà HR và Tech Lead đã đồng thuận; luồng tách rời ATS làm phát sinh thao tác thủ công | Thiếu luật phân luồng, điều kiện bàn giao ca biên/ca rủi ro, kiểm soát ở 3 thời điểm và đường lui |
+| **Framework** | Mollick (chính), Chuỗi kiểm soát tin cậy (lớp "khi có đầu ra AI") | Chuỗi kiểm soát tin cậy |
+| **Can thiệp chính** | Chuyển bước chấm điểm từ "Just Me trên thực tế" sang **Delegated**: (1) mỗi tiêu chí AI chấm phải kèm trích dẫn từ CV, thiếu trích dẫn thì không tính điểm và gắn cờ; (2) HR rà soát theo **mẫu kiểm tra trích dẫn từng tiêu chí**, chỉ đọc phần CV có tiêu chí bị gắn cờ | Ban hành **luật phân luồng 3 nhánh** ở `W2` (HR tự chốt / bắt buộc chuyển `W3` / chuyển nhóm ngoại lệ xử lý thủ công), kèm **kiểm soát 3 thời điểm**, quy tắc bàn giao có hạn phản hồi và đường lui (chi tiết ở mục 3.4) |
+| **Can thiệp hỗ trợ** *(không phải giải pháp chính)* | Mẫu cập nhật kết quả chuẩn từ hàng chờ về ATS, để giảm thao tác nhập tay trong khi chưa tích hợp API (tích hợp API nằm ngoài phạm vi Pilot) | Hướng dẫn HR thao tác luật phân luồng trong buổi 30 phút ở Tuần 4. Đồng thời dùng để kiểm lại giả thuyết thay thế "HR chưa biết cách dùng" |
+| **Owner** | Trưởng phòng HR (mẫu rà soát) và Tech Lead (đồng ký khung năng lực và quy tắc trích dẫn); IT/ATS (mẫu cập nhật) | Trưởng phòng HR (luật phân luồng); Tech Lead (nhận ca `W3`); Legal/DPO (cổng PII, quyền tạm dừng); IT/ATS (cổng chặn đầu vào) |
+| **Điều kiện hoàn thành** | Khung năng lực 4 vị trí và quy tắc trích dẫn được HR và Tech Lead ký **trước khi chấm lô 200 CV đầu tiên**; HR áp dụng mẫu rà soát trên toàn bộ 200 CV đó | Luật phân luồng và quy tắc bàn giao được ban hành **trước khi mở Mức 0**; kiểm thử PII trên 200 CV xong trước ngày 30; 100% ca chuyển `W3` được ghi lại trong 30 ngày đầu |
+| **Chỉ số liên kết (`M#`)** | *(Người 3 điền)* | *(Người 3 điền)* |
+
+### 3.3. Workflow AS-IS và TO-BE (`T1`)
+
+**Đơn vị so sánh:** 1 ca = 1 CV hợp lệ của 1 ứng viên cho 1 vị trí kỹ thuật (`1 CV–JD`), giống mục 1.3. **Điểm bắt đầu và điểm kết thúc của `W1`–`W3` giữ nguyên như mục 1.2**, để đo được trước và sau trên cùng một mẫu số. Chỉ các bước ở giữa thay đổi.
+
+**Ký hiệu vai trò:** **Người làm** · **AI hỗ trợ** (tạo nháp, người kiểm) · **Người duyệt** (quyết định cuối).
+
+#### `W1` · Tiếp nhận, ẩn danh PII và chấm điểm sơ bộ
+
+| # | AS-IS | TO-BE | Vai trò và owner | Xử lý |
+|---|---|---|---|---|
+| 1 | IT/HR xuất lô CV từ ATS | Giữ nguyên | Người làm: IT/ATS | — |
+| 2 | *(không có)* | **[MỚI] Cổng kiểm tra đầu vào:** CV có trích xuất được văn bản không, có thuộc 4 vị trí trong phạm vi không, JD đã gắn với khung năng lực đã ký chưa. Không đạt thì chuyển nhóm ngoại lệ, không đưa cho AI | Người làm: IT/ATS (kỹ thuật); HR (khung năng lực) | `A2` |
+| 3 | Ẩn danh PII tự động, không kiểm tra | **[ĐỔI] Ẩn danh PII kèm kiểm tra:** còn sót PII thì chặn, không chấm, chuyển nhóm ngoại lệ | AI hỗ trợ (Automated có điều kiện); Legal/DPO giữ quyền tạm dừng | `A2` |
+| 4 | AI chấm điểm, trích dẫn và tạo 5 câu hỏi, không có điều kiện chất lượng | **[ĐỔI]** AI chấm **từng tiêu chí kèm trích dẫn từ CV**. Tiêu chí không có trích dẫn thì **không tính điểm và gắn cờ**. Vẫn tạo 5 câu hỏi gợi ý | AI hỗ trợ (Delegated) | `A1` |
+| 5 | *(không có)* | **[MỚI]** Hệ thống gắn **nhãn luồng đề xuất** theo luật phân luồng do Trưởng phòng HR ban hành: *chốt nhanh* / *sát ngưỡng, chuyển `W3`* / *ngoại lệ*. Đây là quy tắc cố định, không phải AI tự quyết | Owner luật: Trưởng phòng HR | `A2` |
+| 6 | Đẩy vào hàng chờ duyệt | Giữ nguyên, kèm nhãn luồng và cờ tiêu chí | — | — |
+
+#### `W2` · Rà soát, chỉnh điểm và chốt sơ tuyển (Mức 0)
+
+| # | AS-IS | TO-BE | Vai trò và owner | Xử lý |
+|---|---|---|---|---|
+| 1 | HR mở hồ sơ trong hàng chờ | Giữ nguyên | Người làm: HR Recruiter | — |
+| 2 | HR thường **mở lại CV gốc đọc từ đầu** | **[ĐỔI]** HR kiểm tra theo **mẫu kiểm tra trích dẫn từng tiêu chí**: trích dẫn có trong CV không, có đúng tiêu chí không. **Chỉ đọc phần CV ở tiêu chí bị gắn cờ.** Chỉ đọc lại toàn bộ CV khi phát hiện trích dẫn sai, và phải ghi lý do | Người làm: HR; AI hỗ trợ: điểm nháp và trích dẫn | `A1` |
+| 3 | HR tự chọn trạng thái, không có quy tắc | **[ĐỔI]** HR chọn nhánh theo luật phân luồng: **tự chốt** *Mời phỏng vấn / Loại*, **bắt buộc chuyển `W3`** (ca sát ngưỡng, khó đánh giá kỹ thuật) hoặc **nhóm ngoại lệ**. Sửa điểm quá ±10 điểm phải ghi lý do | Người duyệt: HR Recruiter (AI không tự loại ứng viên) | `A2` |
+| 4 | HR cập nhật tay về ATS | **[ĐỔI]** HR cập nhật bằng **mẫu cập nhật kết quả chuẩn** về ATS; thông báo cho ứng viên kèm ghi chú có AI hỗ trợ (Luật AI Điều 11) | Người làm: HR; mẫu do IT/ATS cung cấp | `A1` (hỗ trợ) |
+
+#### `W3` · Chuyển cấp thẩm định kỹ thuật và ca biên / khiếu nại
+
+| # | AS-IS | TO-BE | Vai trò và owner | Xử lý |
+|---|---|---|---|---|
+| 1 | HR gửi hồ sơ qua kênh nội bộ bất kỳ, không có hạn | **[ĐỔI]** HR gửi **gói bàn giao tối thiểu** qua một kênh cố định: CV ẩn danh, điểm AI kèm trích dẫn, điểm và ghi chú của HR, **lý do chuyển**, câu hỏi cần thẩm định. Gói có **hạn phản hồi** | Người làm: HR → người nhận: Tech Lead | `A2` |
+| 2 | Tech Lead đọc lại CV từ đầu | **[ĐỔI]** Tech Lead bắt đầu từ trích dẫn và câu hỏi cần thẩm định; chỉ đọc thêm CV khi cần | Người duyệt (kỹ thuật): Tech Lead | `A1` |
+| 3 | Tech Lead trả kết luận, không có hạn | **[ĐỔI]** Tech Lead trả kết luận *Đạt / Không đạt* kèm nhận xét **trong hạn**. Quá hạn thì áp dụng đường lui ở mục 3.4 | Người duyệt: Tech Lead | `A2` |
+| 4 | HR cập nhật quyết định, ghi ca lệch nếu nhớ | **[ĐỔI]** HR cập nhật quyết định cuối. **Mọi ca** có kết luận của Tech Lead khác điểm AI đều được ghi vào **danh sách hiệu chỉnh** khung năng lực, dùng cho lần rà soát khung tiếp theo | Người làm: HR; owner danh sách: Trưởng phòng HR và Tech Lead | `A1`, `A2` |
+
+#### Kiểm tra bằng 3 ca thử
+
+| Ca | Đi qua TO-BE thế nào | Ai chịu trách nhiệm |
+|---|---|---|
+| **Ca chuẩn**: CV `Dev` rõ ràng, điểm xa ngưỡng | `W1` qua cổng → AI chấm đủ trích dẫn → nhãn *chốt nhanh* → `W2` HR kiểm tra trích dẫn, tự chốt → cập nhật ATS | HR Recruiter |
+| **Ca thiếu dữ liệu**: CV scan ảnh không đọc được | Bị chặn ở `W1` bước 2 → nhóm ngoại lệ → HR xử lý thủ công theo đường lui (mục 3.4), không tính vào mẫu số ca chuẩn | HR Recruiter; IT/ATS ghi nhận lỗi |
+| **Ca AI sai nghe hợp lý**: điểm cao nhưng trích dẫn không có trong CV | `W2` bước 2 HR phát hiện trích dẫn sai → đọc lại CV, ghi lý do, sửa điểm → nếu sát ngưỡng thì chuyển `W3` → ca được ghi vào danh sách hiệu chỉnh | HR Recruiter → Tech Lead |
+
+### 3.4. Kiểm soát 3 thời điểm, quy tắc bàn giao và đường lui (`T2`)
+
+#### 3.4.1. Kiểm soát ở 3 thời điểm
+
+| Thời điểm | Kiểm soát | Owner | Dấu hiệu theo dõi | Khi không đạt |
+|---|---|---|---|---|
+| **Trước khi AI xử lý** (`W1`) | **Cổng đầu vào:** chỉ cho chấm CV đọc được, đúng 4 vị trí `Dev/QA/BA/PM`, có JD gắn với khung năng lực **đã được HR và Tech Lead ký** (đúng phiên bản hiện hành) | IT/ATS (định dạng, quyền đọc tối thiểu); Trưởng phòng HR (phiên bản khung năng lực) | Số CV bị chặn theo lý do (lỗi định dạng / ngoài phạm vi / chưa có khung) | Chặn, không đưa cho AI; chuyển nhóm ngoại lệ (bàn giao B2) |
+| | **Kiểm tra PII sau ẩn danh:** còn sót tên, SĐT, email, địa chỉ, ảnh thì chặn | Legal/DPO (ngưỡng ≥ 99%, 0 lỗi rò rỉ/200 CV, giống mục 2.1); IT/ATS (vận hành) | Số ca bị chặn vì sót PII; số ca rò PII lọt qua | Chặn ca đó. **Có 1 ca rò PII lọt tới người đọc thì tạm dừng tức thì toàn bộ Pilot** (đường lui L5) |
+| **Khi có đầu ra AI** (`W1` → `W2`) | **Điều kiện chất lượng:** mỗi tiêu chí phải có trích dẫn từ CV; thiếu trích dẫn thì không tính điểm và gắn cờ | Trưởng phòng HR và Tech Lead (quy tắc trích dẫn) | Tỷ lệ tiêu chí bị gắn cờ trên mỗi CV | Tiêu chí bắt buộc của vị trí bị gắn cờ thì xem như AI không đủ căn cứ (đường lui L1) |
+| | **Xác minh của HR:** kiểm tra trích dẫn theo mẫu từng tiêu chí; sửa điểm quá ±10 điểm phải ghi lý do | HR Recruiter | Số ca HR đọc lại toàn bộ CV; số ca sửa quá ±10 điểm kèm lý do | Phát hiện trích dẫn sai thì đọc lại CV, sửa điểm, ghi vào danh sách hiệu chỉnh (đường lui L3) |
+| | **Phân luồng:** điểm trong khoảng **±5 điểm quanh ngưỡng đạt/loại** của khung năng lực thì **bắt buộc chuyển `W3`** | Trưởng phòng HR (luật phân luồng) | Số ca chuyển `W3`; số ca HR tự chốt dù đang sát ngưỡng | HR không được tự chốt ca sát ngưỡng |
+| **Sau khi dùng đầu ra** (`W2`, `W3`) | **QA đối chiếu với Tech Lead:** 30 ngày đầu, dùng bộ đề chuẩn 200 CV có nhãn Tech Lead (mục 2.2); sau đó chấm chéo mẫu ngẫu nhiên định kỳ | Tech Lead (chấm); Trưởng phòng HR (tổng hợp) | Tỷ lệ khớp nhãn với Tech Lead | Không khớp thì ghi ca vào danh sách hiệu chỉnh; kết quả đưa vào luật quyết định (mục 5) |
+| | **Kênh báo lỗi và danh sách hiệu chỉnh:** HR và Tech Lead ghi mọi ca AI sai (trích dẫn sai, điểm lệch, câu hỏi không phù hợp) | Trưởng phòng HR (đóng lỗi, cập nhật khung năng lực); IT/ATS (lỗi kỹ thuật) | Số lỗi mở/đã đóng; lỗi lặp lại cùng loại | **Cùng một loại lỗi lặp lại trên cùng một vị trí thì tắt AI chấm cho vị trí đó**, HR chấm thủ công đến khi khung năng lực được sửa và ký lại (đường lui L6) |
+| | **Kiểm thử chống thiên vị:** 100 cặp CV, chênh lệch < 3/100 điểm (mục 2.1) | Legal/DPO | Mức chênh lệch điểm giữa các cặp | Không đạt thì không mở Mức 1; Legal/DPO quyết định có tạm dừng hay không |
+
+#### 3.4.2. Quy tắc bàn giao
+
+| Mã | Điều kiện kích hoạt | Người chuyển → Người nhận | Thông tin tối thiểu | Hạn phản hồi | Xử lý quá hạn |
+|---|---|---|---|---|---|
+| **B1** · Ca biên sang `W3` | Điểm trong ±5 điểm quanh ngưỡng đạt/loại; **hoặc** HR gắn cờ khó đánh giá kỹ thuật; **hoặc** ứng viên yêu cầu xem lại kết quả | HR Recruiter → Tech Lead của SME | CV ẩn danh, điểm AI kèm trích dẫn, điểm và ghi chú của HR, lý do chuyển, câu hỏi cần thẩm định | **2 ngày làm việc** | Chuyển cho Trưởng phòng HR; người này giao Tech Lead khác trong SME hoặc tự quyết theo khung năng lực và ghi lý do |
+| **B2** · Ca ngoại lệ sang xử lý thủ công | CV bị chặn ở cổng đầu vào (lỗi định dạng, sót PII) | Hệ thống (IT/ATS) → HR Recruiter | Mã ca, lý do bị chặn | Trong cùng đợt tuyển với các ca thường | Trưởng phòng HR phân công lại cho HR Recruiter khác |
+| **B3** · Sự cố PII | Phát hiện rò PII tới người đọc | Người phát hiện → Legal/DPO và Trưởng phòng HR | Mã ca, loại PII bị lộ, ai đã xem | **Ngay lập tức** | Không có quá hạn: Pilot tạm dừng cho đến khi Legal/DPO cho phép mở lại |
+
+#### 3.4.3. Đường lui khi AI sai, thiếu dữ liệu hoặc lỗi
+
+| Mã | Tình huống | Cách vẫn hoàn tất an toàn | Ai quyết |
+|---|---|---|---|
+| **L1** | AI không đủ căn cứ (tiêu chí bắt buộc không có trích dẫn) | HR chấm thủ công các tiêu chí đó như quy trình AS-IS, ghi lý do | HR Recruiter |
+| **L2** | Hệ thống AI không truy cập được hoặc báo lỗi | HR xử lý toàn bộ ca theo quy trình thủ công AS-IS; IT/ATS ghi sự cố | HR Recruiter; IT/ATS |
+| **L3** | AI trả sai nhưng nghe hợp lý (trích dẫn không có trong CV) | HR đọc lại CV, sửa điểm, ghi lý do; sát ngưỡng thì chuyển `W3` (B1); ca vào danh sách hiệu chỉnh | HR Recruiter → Tech Lead |
+| **L4** | Tech Lead quá hạn 2 ngày làm việc | Như cột "Xử lý quá hạn" của B1 | Trưởng phòng HR |
+| **L5** | Rò PII | Tạm dừng tức thì toàn bộ Pilot; mọi ca chuyển sang xử lý thủ công | Legal/DPO |
+| **L6** | Cùng một loại lỗi lặp lại trên cùng một vị trí | Tắt AI chấm cho vị trí đó; HR chấm thủ công đến khi khung năng lực được sửa và ký lại | Trưởng phòng HR và Tech Lead |
+
+**Nguyên tắc chung:** mọi đường lui đều quay về **quy trình thủ công AS-IS**. Không ca nào bị kẹt hoặc bị AI tự quyết khi có sự cố.
 
 ---
 
