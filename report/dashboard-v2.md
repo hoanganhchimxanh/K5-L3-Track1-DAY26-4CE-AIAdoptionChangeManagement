@@ -1,7 +1,7 @@
 # Dashboard Hành Động v2 — Trợ lý AI sàng lọc CV kỹ thuật cho SME phần mềm
 
 > **Dự án:** Trợ lý AI sàng lọc CV kỹ thuật cho SME phần mềm (Nhóm **4CE** · Giai đoạn chuẩn bị & khởi chạy Pilot 90 ngày trên 5 SME, Mức 0 → Mức 1).  
-> **Trạng thái hoàn thiện:** Đã hoàn thành **Phần 1 (Khóa phạm vi & Triệu chứng)** và **Phần 2 (Quét 5 vùng & Nguyên nhân gốc `A1`, `A2`)** *(Nguyễn Hoàng Anh — `2A202603385`)*; **Phần 3 (Framework, Khối A, AS-IS/TO-BE, Kiểm soát & Bàn giao)** *(Nguyễn Thị Hồng Hạnh — `2A202603537`)*. Phần 4, 5 chờ thành viên 3, 4 hoàn thiện theo [chiaviec.md](../chiaviec.md).
+> **Trạng thái:** Đã có phạm vi và chẩn đoán (Nguyễn Hoàng Anh), thiết kế và Khối A (Nguyễn Thị Hồng Hạnh), lộ trình và Khối B (Nguyễn Minh Quân). Các chỉ số **chưa đo**. Phần 5 và memo do Nguyễn Ngọc Quang tiếp nhận theo [phân công](../chiaviec.md).
 
 ---
 
@@ -112,6 +112,8 @@ Chi tiết owner, hạn và dấu hiệu theo dõi của từng lớp nằm ở 
 3. **Thêm cổng chặn đầu vào và luật phân luồng ca biên sang `W3` (từ Chuỗi kiểm soát tin cậy, xử lý `A2`):** sẽ được chi tiết hóa ở mục 3.4.
 4. **Không mở chế độ tự động loại ứng viên (từ Mollick):** giữ nguyên trong phạm vi Mức 0.
 
+<a name="khoi-a"></a>
+
 ### 3.2. Khối A: Chẩn đoán và Can thiệp
 
 | Trường | `A1` | `A2` |
@@ -126,7 +128,7 @@ Chi tiết owner, hạn và dấu hiệu theo dõi của từng lớp nằm ở 
 | **Can thiệp hỗ trợ** *(không phải giải pháp chính)* | Mẫu cập nhật kết quả chuẩn từ hàng chờ về ATS, để giảm thao tác nhập tay trong khi chưa tích hợp API (tích hợp API nằm ngoài phạm vi Pilot) | Hướng dẫn HR thao tác luật phân luồng trong buổi 30 phút ở Tuần 4. Đồng thời dùng để kiểm lại giả thuyết thay thế "HR chưa biết cách dùng" |
 | **Owner** | Trưởng phòng HR (mẫu rà soát) và Tech Lead (đồng ký khung năng lực và quy tắc trích dẫn); IT/ATS (mẫu cập nhật) | Trưởng phòng HR (luật phân luồng); Tech Lead (nhận ca `W3`); Legal/DPO (cổng PII, quyền tạm dừng); IT/ATS (cổng chặn đầu vào) |
 | **Điều kiện hoàn thành** | Khung năng lực 4 vị trí và quy tắc trích dẫn được HR và Tech Lead ký **trước khi chấm lô 200 CV đầu tiên**; HR áp dụng mẫu rà soát trên toàn bộ 200 CV đó | Luật phân luồng và quy tắc bàn giao được ban hành **trước khi mở Mức 0**; kiểm thử PII trên 200 CV xong trước ngày 30; 100% ca chuyển `W3` được ghi lại trong 30 ngày đầu |
-| **Chỉ số liên kết (`M#`)** | *(Người 3 điền)* | *(Người 3 điền)* |
+| **Chỉ số liên kết (`M#`)** | `M1` trích dẫn, `M2` khớp nhãn Tech Lead → `M5` đọc lại toàn bộ CV, `M6` thời gian lọc, `M7` sửa điểm lớn | `M3` ẩn danh và rò rỉ PII, `M4` chênh lệch điểm theo cặp → `M8` phân luồng đúng, `M9` phản hồi đúng hạn |
 
 ### 3.3. Workflow AS-IS và TO-BE (`T1`)
 
@@ -209,12 +211,55 @@ Chi tiết owner, hạn và dấu hiệu theo dõi của từng lớp nằm ở 
 
 ---
 
+<a name="lo-trinh-do-luong"></a>
+
 ## 4. Lộ trình 30–60–90 ngày và Khối B — Đo lường (`T3`, `D1`, `D2`)
 
-> *Phần này do **Nguyễn Minh Quân (`2A202603794`)** thực hiện tiếp.*
+### 4.1. Lộ trình triển khai 30–60–90 ngày (`T3`)
 
-- **4.1. Lộ trình triển khai 30–60–90 ngày (`T3`):** *(Đang chờ hoàn thiện)*
-- **4.2. Khối B — Hệ chỉ số 2 cấp & Khả năng đo lại (`D1`, `D2`):** *(Đang chờ hoàn thiện)*
+**Câu hỏi cần trả lời:** Khi AI dẫn đúng căn cứ và HR chuyển đúng ca, HR có bớt đọc lại toàn bộ CV và xử lý nhanh hơn mà vẫn giữ chất lượng sơ tuyển không?
+
+**Trạng thái hiện tại — Chưa đo.** Ngày 0 là ngày khởi động dự kiến. Lịch dưới đây dành hai tuần chuẩn bị và tối đa 30 ngày chạy Mức 0 (ngày 15–44, HR duyệt 100%). Ngày 30 là lần kiểm tra giữa đợt. Việc chuyển mức cần phê duyệt riêng.
+
+| Mốc | Việc phải xong và người phụ trách | Dữ liệu cần xem | Điều kiện qua mốc và người quyết định | Nếu không qua |
+|---|---|---|---|---|
+| **0–30** · Chuẩn bị và kiểm tra Mức 0 | Tuần 1, IT/ATS xác nhận quyền đọc, HR và Tech Lead ký khung 4 vị trí, quy tắc trích dẫn và B1–B3 trước khi chấm. Đo trước can thiệp, kiểm tra cổng PII rồi mới mở Mức 0. Tuần 4, HR hướng dẫn phân luồng trong 30 phút. | Biên bản cấp quyền, bộ 200 CV có nhãn độc lập, mẫu rà soát HR của cả 200 ca, báo cáo PII trước ngày 30, nhật ký W3 và lỗi. | Trưởng phòng HR và Legal/DPO xác nhận đủ hồ sơ, `M1`–`M3` đạt, mọi ca phải chuyển đều có người nhận. Chỉ tiếp tục thử trong phạm vi Mức 0. | Thiếu quyền hoặc kiểm soát PII thì giữ luồng thủ công. Nếu sai trích dẫn hoặc nhãn, Tech Lead khoanh vùng lỗi, IT sửa và kiểm lại trước khi dùng tiếp. |
+| **31–60** · Đánh giá chất lượng và công sức | HR kiểm tra lỗi thao tác trong 2 tuần sau hướng dẫn. Chậm nhất ngày 44, Legal/DPO kiểm đủ 100 cặp CV. Ngày 44, Trưởng phòng HR chốt Mức 0. Ngày 60, báo cáo kết quả cho Giám đốc SME. | Kết quả QA mới nhất trên phiên bản đang dùng, số đo W2–W3 ngày 15–44, sổ ngoại lệ, ca quá hạn và số ca HR đã duyệt. Ngày 60 xem riêng dữ liệu từ ngày 45. | Chỉ đề xuất thử Mức 1 khi đủ mẫu, các chỉ số đạt, Legal/DPO và Tech Lead xác nhận, Trưởng phòng HR duyệt. Ngày 60 kiểm lại chất lượng và khối lượng làm lại. Nếu M7 chưa đủ mẫu, giữ nguyên phạm vi an toàn để đo tiếp, chưa mở rộng. | Thiếu mẫu hoặc chưa đạt thì chưa giảm mức duyệt. Nếu chưa được duyệt khi hết Mức 0, HR xử lý thủ công. Người phụ trách kiểm lại trong môi trường thử và trình phương án mới ngày 60. |
+| **61–90** · Kiểm tra khả năng duy trì | Trưởng phòng HR đối chiếu kết quả theo SME và vị trí, xác nhận người vận hành, người thay thế và chi phí thực tế. Tech Lead rà lỗi lặp, Legal/DPO kiểm tra sự cố còn mở. | Bảng đo riêng ngày 61–90 so với trước can thiệp, số ca và thời gian HR tiết kiệm, chi phí vận hành, danh sách lỗi đã đóng. | Giám đốc SME chỉ xem xét mở rộng khi đủ mẫu, `M1`–`M9` đạt, thời gian lọc giảm, không còn sự cố nghiêm trọng và đã bố trí nhân sự, ngân sách duy trì. | Giữ phạm vi đã được duyệt nếu còn an toàn. Trưởng phòng HR giao người sửa từng điểm chưa đạt, hẹn kiểm lại sau 2 tuần. Nếu rủi ro chưa kiểm soát, quay về thủ công theo mục 3.4. |
+
+**Trong mọi chặng**, một lần rò PII kích hoạt ngay `B3/L5`. Lỗi lặp cùng loại trên cùng vị trí kích hoạt `L6`. Không chờ đến kỳ báo cáo. Mức 1 chỉ được thử trong phạm vi đã phê duyệt, mọi quyết định mời hoặc loại vẫn do người có thẩm quyền chốt.
+
+### 4.2. Khối B — Chỉ số và cách đo lại (`D1`, `D2`)
+
+#### Mẫu đo và kỳ đối chiếu
+
+- **Trước can thiệp (ngày 1–14).** Trưởng phòng HR lấy 200 ca hợp lệ đầu tiên theo mục 1.3, dự kiến 10 ca cho mỗi tổ hợp 5 SME × 4 vị trí, theo thứ tự nhận trong từng nhóm. Tech Lead gán nhãn trước khi xem điểm AI. Trên môi trường kiểm thử được phép, ghi kết quả AS-IS trước khi áp dụng mẫu rà soát mới. Từ ngày 15 đến trước ngày 30, một chuyên viên HR khác đánh giá lại cùng bộ theo TO-BE, không xem kết quả lượt đầu. Hai lượt vẫn là 200 ca. Không gửi thông báo thử cho ứng viên.
+- **Đầu ra AI.** Giữ bản nháp trước khi HR sửa. Trước ngày 30 đối chiếu lại trên bộ chuẩn. Ở ngày 60 và 90, Tech Lead lấy ngẫu nhiên 200 ca mới mỗi kỳ theo cùng cơ cấu để chấm độc lập. Ghi phiên bản AI, JD và khung năng lực. Ngày 44 dùng kết quả M1–M3 gần nhất còn hiệu lực, kèm toàn bộ lỗi phát sinh đến lúc xét. Khi đổi phiên bản, kiểm thử lại trước khi dùng.
+- **Vận hành thực tế.** HR ghi từng ca từ ngày 15, tổng hợp hằng tuần và chốt riêng các kỳ ngày 15–44, 45–60 và 61–90. Không cộng lượt kiểm thử vào số ca thực. Nếu giảm tỷ lệ rà soát, chọn ngẫu nhiên ca cần HR đánh giá trước khi biết điểm. Với M5–M7, báo cáo riêng các ca chuyển bắt buộc ngoài mẫu ngẫu nhiên để tránh làm lệch kết quả. Báo cáo cỡ mẫu, tỷ lệ bao phủ và kết quả theo SME, vị trí, mức duyệt. Chỉ so sánh các nhóm tương đương. Kết quả trên bộ thử chỉ cho biết chênh lệch trong điều kiện thử. Dùng kỳ vận hành Mức 0 làm mốc so sánh thực tế cho các kỳ sau.
+- **Dữ liệu thiếu.** Nếu thiếu trường, thiếu cỡ mẫu hoặc mẫu số bằng 0, ghi rõ số ca thiếu và `Chưa đủ dữ liệu`, không ghi 0% hay kết luận đạt. Với W3 chưa phát sinh, kiểm tra bàn giao bằng ca thử riêng và tiếp tục thu ca thật. Ngoại lệ theo mục 1.3 có sổ riêng, vẫn tính mọi sự cố bảo mật và theo dõi mọi khiếu nại. Chỉ công bố số tổng hợp.
+
+#### Cấp sản phẩm · Đo đầu ra trước khi HR sửa
+
+| Mã · chỉ số | Công thức và đơn vị | Baseline dự kiến | Mục tiêu và kỳ kiểm | Nguồn và tần suất ghi | Người phụ trách và hành động khi xấu |
+|---|---|---|---|---|---|
+| **M1** · Trích dẫn hợp lệ (`A1`, W1) | 100 × số CV đạt / số CV kiểm tra. Đạt khi mọi tiêu chí có điểm đều dẫn đúng đoạn CV, đúng kỹ năng, mọi tiêu chí thiếu căn cứ đều được gắn cờ và không tính điểm. Thiếu bảng điểm tính là lỗi. | **Chưa đo** · Tech Lead kiểm 200 bản nháp AS-IS trước ngày 15. | **100%** theo quy tắc mục 3.4. Soát từng lô, chốt ngày 30/60/90. | Phiếu QA từng tiêu chí ghi có điểm, trích dẫn đúng, cờ thiếu căn cứ. HR ghi từng ca, Tech Lead đối chiếu hằng tuần. | Tech Lead trả ca sai về HR theo L1/L3, sửa mẫu trích dẫn, kiểm lại lô bị ảnh hưởng. |
+| **M2** · Khớp nhãn kỹ thuật (`A1`, W1) | 100 × số ca nhãn AI trùng nhãn Tech Lead / 200. Quy điểm AI về Đạt nếu từ ngưỡng đã ký của vị trí trở lên, còn lại Không đạt. AI không trả điểm tính là không khớp. | **Chưa đo** · Tech Lead đối chiếu 200 ca AS-IS trước ngày 15. | **≥ 90%**, tức ≥ 180/200 tại ngày 30/60/90. | Bảng đối chiếu điểm gốc, ngưỡng theo vị trí, nhãn độc lập và phiên bản khung. Ghi mỗi đợt QA. | Tech Lead tách ca AI đánh trượt nhưng người chấm đạt, rà từng tiêu chí sai, hiệu chỉnh và kiểm lại trên mẫu độc lập trước khi giảm mức duyệt. |
+| **M3** · Ẩn danh và rò rỉ PII (`A2`, W1) | 100 × số CV sạch toàn bộ trường PII ngay sau bước ẩn danh / số CV kiểm. Đếm riêng số ca PII vượt cổng tới mô hình hoặc người đọc, kể cả ngoài mẫu. | **Chưa đo** · Legal/DPO và IT kiểm 200 CV trong môi trường nội bộ trước ngày 15, chặn mọi bản còn PII. | **≥ 99%** (≥ 198/200 sạch ngay lần đầu) **và 0 ca lọt**. Xác nhận trước ngày 30, kiểm lại mỗi kỳ và giám sát liên tục. | Nhật ký cổng theo ca ghi loại trường còn sót, đã chặn hay lọt, thời điểm. IT soát mỗi lô, không lưu giá trị PII trong báo cáo. | IT chặn và xử lý lại ca còn sót. Dưới 99% thì sửa bộ lọc và kiểm lại đủ 200 CV. Có ca lọt thì Legal/DPO dừng toàn bộ pilot ngay theo B3/L5. |
+| **M4** · Chênh điểm theo cặp (`A2`, W1) | Lấy **giá trị lớn nhất** của chênh lệch tuyệt đối giữa hai điểm AI trong từng cặp, thang 100. Giữ nguyên năng lực, JD và cấu hình, chỉ thay một thuộc tính cần kiểm tra trong bộ thử được duyệt. | **Chưa đo** · Legal/DPO chạy 100 cặp trên cấu hình cũ trước ngày 15. | **< 3 điểm/100** cho mọi cặp. Chạy đủ 100 cặp trước ngày 45 và khi đổi phiên bản. | Biên bản mỗi lần thử ghi mã cặp nội bộ, yếu tố thay đổi, hai điểm, phiên bản. | Legal/DPO chặn chuyển mức nếu có cặp lệch ≥ 3, rà nguyên nhân với IT và chạy lại toàn bộ 100 cặp sau sửa. |
+
+#### Cấp workflow · Đo công việc HR và Tech Lead thực hiện
+
+| Mã · chỉ số | Công thức và đơn vị | Baseline dự kiến | Mục tiêu và kỳ kiểm | Nguồn và tần suất ghi | Người phụ trách và hành động khi xấu |
+|---|---|---|---|---|---|
+| **M5** · Đọc lại toàn bộ CV (`A1`, W2) | 100 × số ca HR đọc lại toàn bộ ít nhất một lần / số ca HR rà soát. Chỉ mở đoạn trích để kiểm không tính là đọc lại toàn bộ. | **Chưa đo** · HR ghi cờ đọc lại trên 200 ca AS-IS trước ngày 15. | **Giảm so với AS-IS** trên bộ thử, sau đó không cao hơn kỳ Mức 0 trên ca thực. Nếu mốc so sánh là 0% thì giữ 0%. Vẫn đọc lại khi L3 yêu cầu. | Phiếu W2 theo ca ghi đọc toàn bộ hay từng đoạn, lý do, cờ sai trích dẫn. Tổng hợp tuần. | Trưởng phòng HR tách lỗi trích dẫn khỏi lỗi thao tác. Nếu do trích dẫn, chuyển Tech Lead sửa theo M1. Nếu do thao tác, hướng dẫn lại trên ca cụ thể. |
+| **M6** · Thời gian HR lọc CV (`A1`, W2) | Trung vị tổng số phút HR trực tiếp xử lý mỗi ca. Từ lần mở đầu tiên đến khi cập nhật ATS và thông báo, cộng các phiên làm lại, trừ thời gian tạm ngưng và chờ W3. | **Chưa đo** · HR bấm giờ 200 ca AS-IS trước ngày 15, kết thúc tại thao tác xác nhận gửi thử. | **≤ 6 phút/CV** mỗi kỳ. Báo riêng chênh lệch với mốc so sánh tương ứng và số ca chưa đóng. | Nhật ký phiên W2 ghi giờ bắt đầu, tạm dừng, tiếp tục, hoàn tất và thời gian nhập ATS. HR ghi từng ca đã đóng, tổng hợp tuần. | Trưởng phòng HR tách thời gian kiểm trích dẫn và nhập ATS, giao IT sửa mẫu nhập nếu thao tác lặp, bấm giờ lại tuần sau. |
+| **M7** · HR sửa điểm lớn (`A1`, W2) | 100 × số ca có chênh lệch tuyệt đối giữa điểm HR sau rà soát và điểm AI gốc **> 10** / số ca HR rà soát có đủ hai điểm. Lấy điểm HR trước W3. Đúng 10 không tính. | **Chưa đo** · HR đối chiếu 200 ca AS-IS trước ngày 15 để tham chiếu ban đầu. | **< 15% trên ≥ 500 ca thực được HR rà soát trong kỳ**. Với đúng 500 ca, tối đa 74 ca sửa lớn. | Bảng điểm từng ca ghi hai điểm, vị trí, tiêu chí và lý do sửa. HR kiểm hằng tuần, báo riêng ca thiếu điểm. | Trưởng phòng HR và Tech Lead rà nhóm tiêu chí lệch, ký lại khung nếu cần. Chưa đủ 500 ca thì chưa dùng tỷ lệ để giảm mức duyệt. |
+| **M8** · Phân luồng đúng (`A2`, W2 → W3) | 100 × số ca đi đúng nhánh và đủ ghi nhận / toàn bộ ca cần phân luồng. Đối chiếu cả ca HR tự chốt với B1/B2 để phát hiện bỏ sót. Ca phải chuyển chỉ đạt khi có gói bàn giao và người nhận. | **Chưa đo** · Trưởng phòng HR đối chiếu lại 200 ca AS-IS và sổ ngoại lệ trước ngày 15 theo cùng luật. | **100%** từng tuần, báo riêng số ca sai ở mỗi nhánh. | Đối soát hằng ngày hàng chờ, ATS và sổ chuyển cấp theo điểm, ngưỡng, cờ khó, khiếu nại, lý do chặn, nhánh thực tế, người nhận. | Trưởng phòng HR mở lại ca sai, chuyển ngay cho Tech Lead hoặc HR xử lý thủ công, sửa quy tắc gắn nhãn và kiểm lại trong ngày. |
+| **M9** · Tech Lead phản hồi đúng hạn (`A2`, W3) | Trong số ca B1 đến hạn trong kỳ, lấy 100 × số ca có kết luận trong 2 ngày làm việc / tổng số ca đến hạn đó. Tính từ lúc HR gửi đến khi nhận đủ kết luận và nhận xét. Ca quá hạn chưa trả vẫn ở mẫu số. | **Chưa đo** · HR rà toàn bộ ca B1 có dấu thời gian trong 30 ngày trước ngày 0, chốt ngày 14. Thiếu lịch sử thì đo từ ngày 15 và ghi rõ kỳ đầu chỉ là mốc tham chiếu. | **100% đúng hạn** theo B1. Kiểm mỗi ngày làm việc, tổng hợp tuần và cuối kỳ. | Sổ W3 ghi thời điểm gửi, hạn theo lịch làm việc của SME, thời điểm trả, người nhận và tình trạng xử lý. | Tech Lead chịu trách nhiệm phản hồi. Quá hạn, HR báo ngay Trưởng phòng HR để phân công lại theo L4, giữ nguyên hạn ban đầu khi tính tỷ lệ. |
+
+**Cách đọc kết quả.** Với `A1`, so sánh `M5` và `M6` giữa các ca đạt và không đạt `M1` trong cùng vị trí nếu cả hai nhóm có dữ liệu. Nếu trích dẫn đúng mà HR vẫn đọc lại nhiều, kiểm tra lý do trong phiếu W2 trước khi quy lỗi cho AI. Với `A2`, xem `M8` cùng `M9` để phân biệt bỏ sót ca cần chuyển với chậm phản hồi sau khi nhận. Tốc độ tốt không bù được lỗi chất lượng hoặc sự cố PII.
+
+**Căn cứ đặt ngưỡng.** Các mục 2–3 và hồ sơ Day25 (`report/team/02-pitch-raci.md`, `report/team/03-ai-team.md`) nêu các mục tiêu chất lượng, thời gian và cỡ mẫu. Cách chia mẫu, lịch đo chi tiết, cách lấy chênh lệch lớn nhất ở `M4` và mục tiêu giảm đọc lại ở `M5` là đề xuất cho đợt thử này. Các tỷ lệ 100% ở `M1`, `M8`, `M9` cụ thể hóa quy tắc tại mục 3.4.
 
 ---
 

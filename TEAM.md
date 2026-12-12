@@ -32,9 +32,9 @@ Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Gh
 
 ### NguyenMinhQuan-2A202603794
 
-- **Công việc đã làm:** *(Cập nhật sau khi hoàn thành phần việc)*
-- **Minh chứng:** *(Tệp, mục trong `report/dashboard-v2.md` hoặc commit)*
-- **Điều đã học:** *(Cập nhật sau khi hoàn thành)*
+- **Công việc đã làm:** Thiết kế lộ trình 30–60–90 ngày cho pilot sàng lọc CV, xác định người phụ trách, điều kiện qua từng mốc và cách xử lý khi chưa đạt. Nối `A1`, `A2` với 4 chỉ số sản phẩm và 5 chỉ số workflow. Viết công thức, kế hoạch đo baseline, ngưỡng và hành động cho từng chỉ số. Các kết quả pilot vẫn ở trạng thái `Chưa đo`.
+- **Minh chứng:** Hàng “Chỉ số liên kết” ở [Khối A](report/dashboard-v2.md#khoi-a) và [Phần 4 — Lộ trình và Khối B](report/dashboard-v2.md#lo-trinh-do-luong) (`T3`, `D1`, `D2`).
+- **Điều đã học:** Khi đánh giá AI, cần giữ điểm nháp trước khi HR chỉnh sửa để biết chất lượng thật của đầu ra. Bộ 200 CV dùng để đối chiếu với Tech Lead, còn tỷ lệ HR sửa điểm lớn cần ít nhất 500 ca thực được rà soát. Dùng nhầm mẫu có thể dẫn đến quyết định giảm mức duyệt quá sớm.
 
 ### NguyenNgocQuang-2A202603773
 
